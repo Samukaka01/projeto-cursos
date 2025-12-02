@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Courses List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/adminHome">Admin Principal Page</a></li>
+                <li><a href="/adminRegisterCourse">Register a New Course</a></li>
+                <li><a href="/adminListStudent">List Students</a></li>
+            </ul>
+        </nav>
+        <h1>Registered Courses</h1>
+    </header>
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Course</th>
+                    <th>Course Name</th>
+                    <th>Workload (Hrs)</th>
+                    <th>Professor Name</th> 
+                    <th>Professor Specialization</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (typeof courses !== 'undefined' && courses.length > 0) { %>
+                    <% for(let i = 0 ; i < courses.length; i++) { %>
+                        <tr>
+                            <td><%= courses[i].id_course %></td>
+                            <td><%= courses[i].course_name %></td>
+                            <td><%= courses[i].workload_hours %></td>
+                            <td><%= courses[i].professor_name %></td> 
+                            <td><%= courses[i].specialization %></td> 
+                            <td>
+                                <a href="/course/edit/<%= courses[i].id_course %>">
+                                    <button class="btn-edit btn-small">Editar</button>
+                                </a>
+                                
+                                <a href="/course/delete/<%= courses[i].id_course %>" onclick="return confirm('Tem certeza que deseja deletar este curso?');">
+                                    <button class="btn-delete btn-small">Excluir</button>
+                                </a>
+                            </td>
+                        </tr>
+                    <% }; %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="6">No courses have been registered yet.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </main>
+    <footer></footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Alunos</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/adminHome">Admin Home</a></li>
+                <li><a href="/adminRegisterStudent">Register New Student</a></li>
+                <li><a href="/adminListCourse">List All Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Alunos Cadastrados</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome Completo</th>
+                    <th>CPF</th>
+                    <th>Email</th>
+                    <th>Cursos Matriculados</th> <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (typeof students !== 'undefined' && students.length > 0) { %>
+                    <% for(let i = 0 ; i < students.length; i++) { %>
+                        <tr>
+                            <td><%= students[i].id_student %></td>
+                            <td><%= students[i].name %></td>
+                            <td><%= students[i].cpf %></td>
+                            <td><%= students[i].email %></td>
+                            
+                            <td>
+                                <% if (students[i].courses_names) { %>
+                                    <%= students[i].courses_names %>
+                                <% } else { %>
+                                    <span style="color: #888; font-style: italic;">Sem matrícula</span>
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <a href="/student/enroll/<%= students[i].id_student %>">
+                                    <button class="btn-info btn-small">Matricular</button>
+                                </a>
+                                <a href="/student/delete/<%= students[i].id_student %>" onclick="return confirm('Tem certeza? Isso apagará o aluno e o histórico dele.');">
+                                    <button class="btn-delete btn-small">Excluir</button>
+                                </a>
+                            </td>
+                        </tr>
+                    <% }; %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" style="text-align: center;">Nenhum aluno cadastrado.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </main>
+    
+    <footer>
+        <p>Sistema de Cursos Online - Painel Administrativo</p>
+    </footer>
+</body>
+</html>

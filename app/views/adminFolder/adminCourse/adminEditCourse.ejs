@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Curso</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/adminHome">Admin Home</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Edit a Course: <%= course.course_name %></h1>
+
+        <form action="/course/update/<%= course.id_course %>" method="POST">
+            <p>
+                <label for="course_name">Course Name:</label>
+                <input type="text" id="course_name" name="course_name" value="<%= course.course_name %>" required>
+            </p>
+            <p>
+                <label for="workload_hours">Woarkload:</label>
+                <input type="number" id="workload_hours" name="workload_hours" value="<%= course.workload_hours %>" required>
+            </p>
+            <p>
+                <label for="id_teacher">Teacher:</label>
+                <select id="id_teacher" name="id_teacher_fk" required>
+                    <% professors.forEach((professor)=> { %>
+                        <option value="<%= professor.id_teacher %>" <%= course.id_teacher_fk == professor.id_teacher ? 'selected' : '' %>>
+                            <%= professor.name %>
+                        </option>
+                    <% }); %>
+                </select>
+            </p>
+            <button type="submit" class="btn-save">Save</button>
+        </form>
+    </main>
+</body>
+</html>

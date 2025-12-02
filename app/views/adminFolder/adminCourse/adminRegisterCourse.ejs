@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register New Course</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/adminHome">Admin Principal Page </a></li>
+                <li><a href="/adminRegisterStudent">Register a New Student </a></li>
+                <li><a href="/adminRegisterCourse">Register a New Course </a></li>
+                <li><a href="/adminListCourse">List All Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Register New Course</h1>
+
+        <% if (typeof message !=='undefined' ) { %>
+            <p style="color: red;">
+                <%= message %>
+            </p>
+            <% } %>
+                <form action="/courses/register" method="POST">
+                    <h2>Course Details (Courses Table)</h2>
+                    <p>
+                        <label for="course_name">Course Name:</label>
+                        <input type="text" id="course_name" name="course_name" required>
+                    </p>
+                    <p>
+                        <label for="workload_hours">Workload (Hours):</label>
+                        <input type="number" id="workload_hours" name="workload_hours" min="1" required>
+                    </p>
+                    <p>
+                        <label for="id_teacher">Responsible Professor:</label>
+                        <select id="id_teacher" name="id_teacher_fk" required>
+                            <option value="" disabled selected>Select a Professor</option>
+
+                            <% if (typeof professors !=='undefined' && professors.length> 0) { %>
+                                <% professors.forEach((professor)=> { %>
+                                    <option value="<%= professor.id_teacher %>">
+                                        <%= professor.name %> (ID: <%= professor.id_teacher %>)
+                                    </option>
+                                    <% }); %>
+                                        <% } else { %>
+                                            <option value="" disabled>No professors registered.</option>
+                                            <% } %>
+                        </select>
+                    </p>
+                    <button type="submit">Create Course</button>
+                </form>
+    </main>
+    <footer>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Matricular Aluno</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/adminHome">Voltar</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Matricular: <%= student.name %></h1>
+        <p>Selecione o curso para vincular este aluno.</p>
+
+        <form action="/student/enroll/save" method="POST">
+            <input type="hidden" name="id_student_fk" value="<%= student.id_student %>">
+
+            <p>
+                <label for="id_course">Escolha o Curso:</label>
+                <select id="id_course" name="id_course_fk" required>
+                    <option value="" disabled selected>Selecione...</option>
+                    <% if (courses && courses.length > 0) { %>
+                        <% courses.forEach((course) => { %>
+                            <option value="<%= course.id_course %>">
+                                <%= course.course_name %> (Carga: <%= course.workload_hours %>h)
+                            </option>
+                        <% }); %>
+                    <% } else { %>
+                        <option disabled>Nenhum curso cadastrado.</option>
+                    <% } %>
+                </select>
+            </p>
+
+            <button type="submit" class="btn-save">Confirmar Matrícula</button>
+        </form>
+    </main>
+</body>
+</html>

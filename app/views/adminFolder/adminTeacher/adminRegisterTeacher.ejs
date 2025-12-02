@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register New Professor</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/adminHome">Admin Principal Page</a></li>
+                <li><a href="/adminRegisterStudent">Register a New Student</a></li>
+                <li><a href="/adminRegisterCourse">Register a New Course</a></li>
+                <li><a href="/adminRegisterTeacher">Register a New Professor</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Register New Professor</h1>
+        
+        <% if (typeof message !== 'undefined') { %>
+            <p style="color: red;"><%= message %></p>
+        <% } %>
+
+        <form action="/teachers/register" method="POST">
+            <h2>Personal Details</h2>
+            
+            <p>
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+            </p>
+            
+            <p>
+                <label for="cpf">CPF (000.000.000-00):</label>
+                <input type="text" id="cpf" name="cpf" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" title="Format: 000.000.000-00" required>
+            </p>
+
+            <p>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </p>
+
+            <p>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </p>
+
+            <h2>Professional Details</h2>
+            <p>
+                <label for="specialization">Specialization:</label>
+                <input type="text" id="specialization" name="specialization" placeholder="Ex: Backend Development, Data Science..." required>
+            </p>
+
+            <button type="submit">Register Professor</button>
+        </form>
+    </main>
+    <footer></footer>
+</body>
+</html>
